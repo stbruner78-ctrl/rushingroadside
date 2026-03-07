@@ -733,6 +733,144 @@ async def update_driver_profile(profile_update: DriverProfileUpdate, user=Depend
         del profile["_id"]
     return profile
 
+# Driver Registration Steps
+@driver_router.put("/registration/license")
+async def update_driver_license(data: DriverLicenseUpdate, user=Depends(get_current_driver)):
+    """Step 1: Update driver's license information"""
+    update_data = {
+        "license_number": data.license_number,
+        "license_state": data.license_state,
+        "license_expiration": data.license_expiration,
+        "license_class": data.license_class,
+        "updated_at": datetime.utcnow()
+    }
+    
+    await db.driver_profiles.update_one(
+        {"user_id": user["id"]},
+        {"$set": update_data}
+    )
+    
+    return {"message": "License information saved", "step": "license"}
+
+@driver_router.put("/registration/insurance")
+async def update_driver_insurance(data: DriverInsuranceUpdate, user=Depends(get_current_driver)):
+    """Step 2: Update driver's insurance information"""
+    update_data = {
+        "insurance_provider": data.insurance_provider,
+        "insurance_policy_number": data.insurance_policy_number,
+        "insurance_expiration": data.insurance_expiration,
+        "insurance_coverage": data.insurance_coverage,
+        "updated_at": datetime.utcnow()
+    }
+    
+    await db.driver_profiles.update_one(
+        {"user_id": user["id"]},
+        {"$set": update_data}
+    )
+    
+    return {"message": "Insurance information saved", "step": "insurance"}
+
+@driver_router.put("/registration/vehicle")
+async def update_driver_vehicle(data: DriverVehicleUpdate, user=Depends(get_current_driver)):
+    """Step 3: Update driver's vehicle information"""
+    update_data = {
+        "vehicle_make": data.vehicle_make,
+        "vehicle_model": data.vehicle_model,
+        "vehicle_year": data.vehicle_year,
+        "vehicle_color": data.vehicle_color,
+        "license_plate": data.license_plate,
+        "vehicle_vin": data.vehicle_vin,
+        "updated_at": datetime.utcnow()
+    }
+    
+    await db.driver_profiles.update_one(
+        {"user_id": user["id"]},
+        {"$set": update_data}
+    )
+    
+    return {"message": "Vehicle information saved", "step": "vehicle"}
+
+@driver_router.put("/registration/payment")
+async def update_driver_payment(data: DriverPaymentUpdate, user=Depends(get_current_driver)):
+    """Step 4: Update driver's payment information"""
+    # Only store last 4 digits of account number for security
+    account_last4 = data.payment_account_number[-4:] if len(data.payment_account_number) >= 4 else data.payment_account_number
+    
+    update_data = {
+        "payment_account_holder": data.payment_account_holder,
+        "payment_bank_name": data.payment_bank_name,
+        "payment_account_type": data.payment_account_type,
+        "payment_routing_number": data.payment_routing_number,
+        "payment_account_last4": account_last4,
+        "updated_at": datetime.utcnow()
+    }
+    
+    await db.driver_profiles.update_one(
+        {"user_id": user["id"]},
+        {"$set": update_data}
+    )
+    
+    return {"message": "Payment information saved", "step": "payment"}
+
+@driver_router.put("/registration/background")
+async def update_driver_background(data: DriverBackgroundUpdate, user=Depends(get_current_driver)):
+    """Step 5: Update driver's background check information"""
+    # Only store last 4 digits of SSN for security
+    ssn_last4 = data.bg_ssn[-4:] if len(data.bg_ssn) >= 4 else data.bg_ssn
+    
+    update_data = {
+        "bg_date_of_birth": data.bg_date_of_birth,
+        "bg_ssn_last4": ssn_last4,
+        "bg_address_street": data.bg_address_street,
+        "bg_address_city": data.bg_address_city,
+        "bg_address_state": data.bg_address_state,
+        "bg_address_zip": data.bg_address_zip,
+        "bg_consent": data.bg_consent,
+        "bg_consent_date": datetime.utcnow() if data.bg_consent else None,
+        "bg_check_status": "pending",
+        "registration_complete": True,
+        "updated_at": datetime.utcnow()
+    }
+    
+    await db.driver_profiles.update_one(
+        {"user_id": user["id"]},
+        {"$set": update_data}
+    )
+    
+    return {"message": "Background check information saved. Your application is under review.", "step": "complete"}
+
+@driver_router.get("/registration/status")
+async def get_registration_status(user=Depends(get_current_driver)):
+    """Get driver's registration completion status"""
+    profile = await db.driver_profiles.find_one({"user_id": user["id"]})
+    
+    if not profile:
+        return {"status": "not_started", "next_step": "license"}
+    
+    steps_completed = {
+        "license": bool(profile.get("license_number")),
+        "insurance": bool(profile.get("insurance_provider")),
+        "vehicle": bool(profile.get("vehicle_make")),
+        "payment": bool(profile.get("payment_account_holder")),
+        "background": bool(profile.get("bg_consent")),
+    }
+    
+    # Determine next step
+    next_step = None
+    for step, completed in steps_completed.items():
+        if not completed:
+            next_step = step
+            break
+    
+    return {
+        "status": "complete" if all(steps_completed.values()) else "incomplete",
+        "steps_completed": steps_completed,
+        "next_step": next_step,
+        "registration_complete": profile.get("registration_complete", False),
+        "is_approved": profile.get("is_approved", False),
+        "bg_check_status": profile.get("bg_check_status", "pending")
+    }
+
 @driver_router.post("/location")
 async def update_driver_location(location: DriverLocationUpdate, user=Depends(get_current_driver)):
     await db.driver_profiles.update_one(
