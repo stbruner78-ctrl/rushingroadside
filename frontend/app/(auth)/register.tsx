@@ -71,10 +71,7 @@ export default function RegisterScreen() {
             <TouchableOpacity onPress={() => router.back()} style={styles.backButton}>
               <Ionicons name="arrow-back" size={24} color={COLORS.white} />
             </TouchableOpacity>
-            <View style={styles.iconCircle}>
-              <Ionicons name="car-sport" size={36} color={COLORS.accent} />
-            </View>
-            <Text style={styles.title}>Create Account</Text>
+            <RushingRoadsideLogo size="small" variant="light" />
             <Text style={styles.tagline}>Join Rushing Roadside today</Text>
           </View>
 
