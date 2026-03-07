@@ -173,6 +173,42 @@ class DriverProfileUpdate(BaseModel):
     license_plate: Optional[str] = None
     is_available: Optional[bool] = None
 
+class DriverLicenseUpdate(BaseModel):
+    license_number: str
+    license_state: str
+    license_expiration: str
+    license_class: str = "C"
+
+class DriverInsuranceUpdate(BaseModel):
+    insurance_provider: str
+    insurance_policy_number: str
+    insurance_expiration: str
+    insurance_coverage: str = ""
+
+class DriverVehicleUpdate(BaseModel):
+    vehicle_make: str
+    vehicle_model: str
+    vehicle_year: str
+    vehicle_color: str
+    license_plate: str
+    vehicle_vin: str = ""
+
+class DriverPaymentUpdate(BaseModel):
+    payment_account_holder: str
+    payment_bank_name: str
+    payment_account_type: str = "checking"
+    payment_routing_number: str
+    payment_account_number: str  # Will only store last 4
+
+class DriverBackgroundUpdate(BaseModel):
+    bg_date_of_birth: str
+    bg_ssn: str  # Will only store last 4
+    bg_address_street: str
+    bg_address_city: str
+    bg_address_state: str
+    bg_address_zip: str
+    bg_consent: bool
+
 class DriverLocationUpdate(BaseModel):
     latitude: float
     longitude: float
