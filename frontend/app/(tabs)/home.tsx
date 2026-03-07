@@ -127,6 +127,7 @@ export default function HomeScreen() {
                 </View>
                 <Text style={styles.serviceLabel}>{service.label}</Text>
                 <Text style={styles.serviceDescription}>{service.description}</Text>
+                <Text style={styles.servicePrice}>${SERVICE_PRICE}</Text>
               </TouchableOpacity>
             ))}
           </View>
