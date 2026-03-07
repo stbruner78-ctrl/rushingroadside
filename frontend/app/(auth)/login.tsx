@@ -116,6 +116,14 @@ export default function LoginScreen() {
                 </TouchableOpacity>
               </Link>
             </View>
+            
+            <View style={styles.switchApp}>
+              <Link href="/(driver-auth)/login" asChild>
+                <TouchableOpacity>
+                  <Text style={styles.switchAppText}>Are you a driver? Sign in here</Text>
+                </TouchableOpacity>
+              </Link>
+            </View>
           </View>
         </ScrollView>
       </KeyboardAvoidingView>
@@ -205,5 +213,16 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 'bold',
     color: COLORS.accent,
+  },
+  switchApp: {
+    alignItems: 'center',
+    marginTop: SPACING.md,
+    paddingTop: SPACING.md,
+    borderTopWidth: 1,
+    borderTopColor: COLORS.border,
+  },
+  switchAppText: {
+    fontSize: 14,
+    color: COLORS.textSecondary,
   },
 });
