@@ -15,7 +15,7 @@ import { useRouter, useLocalSearchParams } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useRequestStore } from '../../src/store/requestStore';
-import { COLORS, SPACING, BORDER_RADIUS, SERVICE_TYPES } from '../../src/constants/theme';
+import { COLORS, SPACING, BORDER_RADIUS, SERVICE_TYPES, SERVICE_PRICE } from '../../src/constants/theme';
 
 export default function NewRequestScreen() {
   const router = useRouter();
