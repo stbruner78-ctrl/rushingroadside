@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
-import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '../src/store/authStore';
 import { COLORS } from '../src/constants/theme';
-import { Ionicons } from '@expo/vector-icons';
+import { RushingRoadsideLogo } from '../src/components/Logo';
 
 export default function Index() {
   const router = useRouter();
