@@ -59,6 +59,8 @@ export const BORDER_RADIUS = {
   full: 9999,
 };
 
+export const SERVICE_PRICE = 85; // $85 per service
+
 export const SERVICE_TYPES = [
   {
     id: 'flat_tire',
@@ -66,6 +68,7 @@ export const SERVICE_TYPES = [
     icon: 'car-outline',
     color: COLORS.flatTire,
     description: 'Tire change assistance',
+    price: SERVICE_PRICE,
   },
   {
     id: 'jump_start',
@@ -73,6 +76,7 @@ export const SERVICE_TYPES = [
     icon: 'flash-outline',
     color: COLORS.jumpStart,
     description: 'Battery boost service',
+    price: SERVICE_PRICE,
   },
   {
     id: 'fuel_delivery',
@@ -80,6 +84,7 @@ export const SERVICE_TYPES = [
     icon: 'water-outline',
     color: COLORS.fuelDelivery,
     description: 'Emergency fuel delivery',
+    price: SERVICE_PRICE,
   },
   {
     id: 'lockout',
@@ -87,6 +92,7 @@ export const SERVICE_TYPES = [
     icon: 'key-outline',
     color: COLORS.lockout,
     description: 'Locked out assistance',
+    price: SERVICE_PRICE,
   },
 ];
 
