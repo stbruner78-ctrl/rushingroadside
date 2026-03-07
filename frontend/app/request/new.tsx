@@ -385,7 +385,7 @@ const styles = StyleSheet.create({
   submitButtonText: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.white,
     marginLeft: SPACING.sm,
   },
 });
