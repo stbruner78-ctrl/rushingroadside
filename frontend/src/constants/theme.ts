@@ -1,26 +1,27 @@
 export const COLORS = {
-  // Primary colors - Rushing Roadside inspired
-  primary: '#1a1a2e',
-  primaryLight: '#2d2d44',
-  accent: '#f59e0b',
-  accentLight: '#fbbf24',
-  accentDark: '#d97706',
+  // Primary colors - Rushing Roadside Green & White
+  primary: '#1B5E20',
+  primaryLight: '#2E7D32',
+  primaryDark: '#0D3B12',
+  accent: '#4CAF50',
+  accentLight: '#81C784',
+  accentDark: '#388E3C',
   
   // Alert/Emergency colors
   emergency: '#ef4444',
   emergencyLight: '#f87171',
   
   // Status colors
-  success: '#10b981',
-  warning: '#f59e0b',
+  success: '#4CAF50',
+  warning: '#FF9800',
   error: '#ef4444',
-  info: '#3b82f6',
+  info: '#2196F3',
   
   // Neutral colors
   white: '#ffffff',
-  background: '#f8fafc',
+  background: '#f5f5f5',
   card: '#ffffff',
-  border: '#e2e8f0',
+  border: '#e0e0e0',
   
   // Text colors
   text: '#1e293b',
@@ -29,10 +30,10 @@ export const COLORS = {
   textWhite: '#ffffff',
   
   // Service type colors
-  flatTire: '#3b82f6',
-  jumpStart: '#10b981',
-  fuelDelivery: '#f59e0b',
-  lockout: '#8b5cf6',
+  flatTire: '#1B5E20',
+  jumpStart: '#4CAF50',
+  fuelDelivery: '#FF9800',
+  lockout: '#2196F3',
 };
 
 export const FONTS = {
