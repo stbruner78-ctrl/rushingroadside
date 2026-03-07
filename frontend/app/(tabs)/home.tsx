@@ -281,6 +281,12 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginTop: SPACING.xs,
   },
+  servicePrice: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    color: COLORS.accent,
+    marginTop: SPACING.xs,
+  },
   emergencySection: {
     marginTop: SPACING.sm,
   },
