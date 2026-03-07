@@ -171,11 +171,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented but needs testing"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Cancel request API working correctly. Successfully cancelled active request with proper response message. Tested with real request ID and verified cancellation status."
 
   - task: "Request History API"
     implemented: true
@@ -183,11 +186,14 @@ backend:
     file: "/app/backend/server.py"
     stuck_count: 0
     priority: "medium"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
       - working: "NA"
         agent: "main"
         comment: "Implemented but needs testing"
+      - working: true
+        agent: "testing"
+        comment: "✅ TESTED: Request history API working correctly. Successfully retrieved user's request history as array, found 2 requests after creating and cancelling requests. Proper authentication and data structure."
 
 frontend:
   - task: "Login Screen"
