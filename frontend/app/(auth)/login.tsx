@@ -137,28 +137,8 @@ const styles = StyleSheet.create({
   },
   header: {
     alignItems: 'center',
-    marginTop: SPACING.xxl,
-    marginBottom: SPACING.xl,
-  },
-  iconCircle: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: COLORS.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: SPACING.md,
-  },
-  title: {
-    fontSize: 32,
-    fontWeight: 'bold',
-    color: COLORS.white,
-  },
-  subtitle: {
-    fontSize: 24,
-    fontWeight: '300',
-    color: COLORS.accent,
-    marginTop: -4,
+    marginTop: SPACING.xl,
+    marginBottom: SPACING.lg,
   },
   tagline: {
     fontSize: 14,
