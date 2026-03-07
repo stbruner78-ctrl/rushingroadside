@@ -13,7 +13,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../../src/store/authStore';
 import { useRequestStore, ServiceRequest } from '../../src/store/requestStore';
-import { COLORS, SPACING, BORDER_RADIUS, SERVICE_TYPES, STATUS_CONFIG } from '../../src/constants/theme';
+import { COLORS, SPACING, BORDER_RADIUS, SERVICE_TYPES, STATUS_CONFIG, SERVICE_PRICE } from '../../src/constants/theme';
 
 export default function HomeScreen() {
   const router = useRouter();
