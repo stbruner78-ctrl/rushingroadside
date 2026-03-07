@@ -79,13 +79,83 @@ class TokenResponse(BaseModel):
     user: UserResponse
 
 # Driver Models
+class DriverLicense(BaseModel):
+    license_number: str
+    state: str
+    expiration_date: str
+    license_class: str = "C"  # Class C, CDL, etc.
+
+class DriverInsurance(BaseModel):
+    provider: str
+    policy_number: str
+    expiration_date: str
+    coverage_amount: str = ""
+
+class DriverVehicle(BaseModel):
+    make: str
+    model: str
+    year: str
+    color: str
+    license_plate: str
+    vin: Optional[str] = ""
+
+class DriverPaymentInfo(BaseModel):
+    account_holder_name: str
+    bank_name: str
+    account_type: str = "checking"  # checking or savings
+    routing_number: str
+    account_number_last4: str  # Only store last 4 for security
+    account_number_encrypted: Optional[str] = ""  # In production, encrypt this
+
+class DriverBackgroundInfo(BaseModel):
+    date_of_birth: str
+    ssn_last4: str  # Only store last 4 for security
+    ssn_encrypted: Optional[str] = ""  # In production, encrypt this
+    address_street: str
+    address_city: str
+    address_state: str
+    address_zip: str
+    consent_background_check: bool = False
+    consent_date: Optional[datetime] = None
+
 class DriverProfile(BaseModel):
     user_id: str
+    # License info
+    license_number: str = ""
+    license_state: str = ""
+    license_expiration: str = ""
+    license_class: str = "C"
+    # Insurance info
+    insurance_provider: str = ""
+    insurance_policy_number: str = ""
+    insurance_expiration: str = ""
+    insurance_coverage: str = ""
+    # Vehicle info
     vehicle_make: str = ""
     vehicle_model: str = ""
     vehicle_year: str = ""
     vehicle_color: str = ""
     license_plate: str = ""
+    vehicle_vin: str = ""
+    # Payment info
+    payment_account_holder: str = ""
+    payment_bank_name: str = ""
+    payment_account_type: str = "checking"
+    payment_routing_number: str = ""
+    payment_account_last4: str = ""
+    # Background check info
+    bg_date_of_birth: str = ""
+    bg_ssn_last4: str = ""
+    bg_address_street: str = ""
+    bg_address_city: str = ""
+    bg_address_state: str = ""
+    bg_address_zip: str = ""
+    bg_consent: bool = False
+    bg_consent_date: Optional[datetime] = None
+    bg_check_status: str = "pending"  # pending, in_progress, approved, denied
+    # Status
+    registration_complete: bool = False
+    is_approved: bool = False
     is_available: bool = False
     current_location_lat: Optional[float] = None
     current_location_lng: Optional[float] = None
