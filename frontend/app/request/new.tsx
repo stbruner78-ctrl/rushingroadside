@@ -248,6 +248,11 @@ export default function NewRequestScreen() {
           </View>
 
           {/* Submit Button */}
+          <View style={styles.priceInfo}>
+            <Text style={styles.priceLabel}>Service Total:</Text>
+            <Text style={styles.priceValue}>${SERVICE_PRICE}.00</Text>
+          </View>
+          
           <TouchableOpacity
             style={[styles.submitButton, isLoading && styles.submitButtonDisabled]}
             onPress={handleSubmit}
