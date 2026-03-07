@@ -55,11 +55,7 @@ export default function LoginScreen() {
         >
           {/* Header */}
           <View style={styles.header}>
-            <View style={styles.iconCircle}>
-              <Ionicons name="car-sport" size={40} color={COLORS.accent} />
-            </View>
-            <Text style={styles.title}>Rushing</Text>
-            <Text style={styles.subtitle}>Roadside</Text>
+            <RushingRoadsideLogo size="medium" variant="light" />
             <Text style={styles.tagline}>24/7 Emergency Roadside Assistance</Text>
           </View>
 
