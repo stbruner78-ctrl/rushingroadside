@@ -16,6 +16,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuthStore } from '../../src/store/authStore';
 import { COLORS, SPACING, BORDER_RADIUS } from '../../src/constants/theme';
+import { RushingRoadsideLogo } from '../../src/components/Logo';
 
 export default function RegisterScreen() {
   const router = useRouter();
