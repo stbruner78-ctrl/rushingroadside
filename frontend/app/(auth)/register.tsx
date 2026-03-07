@@ -188,27 +188,13 @@ const styles = StyleSheet.create({
   header: {
     alignItems: 'center',
     marginTop: SPACING.md,
-    marginBottom: SPACING.lg,
+    marginBottom: SPACING.md,
   },
   backButton: {
     position: 'absolute',
     left: 0,
     top: 0,
     padding: SPACING.sm,
-  },
-  iconCircle: {
-    width: 70,
-    height: 70,
-    borderRadius: 35,
-    backgroundColor: COLORS.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: SPACING.md,
-  },
-  title: {
-    fontSize: 26,
-    fontWeight: 'bold',
-    color: COLORS.white,
   },
   tagline: {
     fontSize: 14,
