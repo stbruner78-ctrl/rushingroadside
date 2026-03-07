@@ -303,7 +303,7 @@ const styles = StyleSheet.create({
   backButtonText: {
     fontSize: 16,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: COLORS.white,
   },
   scrollView: {
     flex: 1,
