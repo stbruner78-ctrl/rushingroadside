@@ -32,6 +32,9 @@ export default function RootLayout() {
         <Stack.Screen name="(auth)/login" options={{ headerShown: false }} />
         <Stack.Screen name="(auth)/register" options={{ headerShown: false }} />
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="(driver-auth)/login" options={{ headerShown: false }} />
+        <Stack.Screen name="(driver-auth)/register" options={{ headerShown: false }} />
+        <Stack.Screen name="(driver)" options={{ headerShown: false }} />
         <Stack.Screen 
           name="request/new" 
           options={{ 
