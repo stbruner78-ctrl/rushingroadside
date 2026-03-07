@@ -21,14 +21,8 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.logoContainer}>
-        <View style={styles.iconCircle}>
-          <Ionicons name="car-sport" size={48} color={COLORS.accent} />
-        </View>
-        <Text style={styles.title}>Rushing</Text>
-        <Text style={styles.subtitle}>Roadside</Text>
-      </View>
-      <ActivityIndicator size="large" color={COLORS.accent} style={styles.loader} />
+      <RushingRoadsideLogo size="large" variant="light" />
+      <ActivityIndicator size="large" color={COLORS.accentLight} style={styles.loader} />
     </View>
   );
 }
@@ -39,29 +33,6 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  logoContainer: {
-    alignItems: 'center',
-  },
-  iconCircle: {
-    width: 100,
-    height: 100,
-    borderRadius: 50,
-    backgroundColor: COLORS.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 20,
-  },
-  title: {
-    fontSize: 36,
-    fontWeight: 'bold',
-    color: COLORS.white,
-  },
-  subtitle: {
-    fontSize: 28,
-    fontWeight: '300',
-    color: COLORS.accent,
-    marginTop: -5,
   },
   loader: {
     marginTop: 40,
