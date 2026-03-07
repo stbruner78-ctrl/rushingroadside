@@ -375,6 +375,24 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: COLORS.border,
   },
+  priceInfo: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: COLORS.primary,
+    borderRadius: BORDER_RADIUS.md,
+    padding: SPACING.md,
+    marginTop: SPACING.md,
+  },
+  priceLabel: {
+    fontSize: 16,
+    color: COLORS.white,
+  },
+  priceValue: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: COLORS.accentLight,
+  },
   submitButton: {
     flexDirection: 'row',
     alignItems: 'center',
