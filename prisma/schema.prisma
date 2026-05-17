@@ -1,0 +1,116 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String     @id @default(cuid())
+  email     String     @unique
+  password  String
+  name      String
+  phone     String?
+  role      String     @default("DRIVER")
+  status    String     @default("PENDING")
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  driverProfile DriverProfile?
+  documents     Document[]
+  assignedJobs  Job[]        @relation("AssignedDriver")
+  createdJobs   Job[]        @relation("CreatedBy")
+  jobUpdates    JobUpdate[]
+}
+
+model DriverProfile {
+  id                    String    @id @default(cuid())
+  userId                String    @unique
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  vehicleType           String?
+  vehicleYear           String?
+  vehicleMake           String?
+  vehicleModel          String?
+  vehiclePlate          String?
+  licenseNumber         String?
+  licenseState          String?
+  address               String?
+  city                  String?
+  state                 String?
+  zip                   String?
+  backgroundCheckStatus String    @default("NOT_STARTED")
+  backgroundCheckDate   DateTime?
+  createdAt             DateTime  @default(now())
+  updatedAt             DateTime  @updatedAt
+}
+
+model Document {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type        String
+  label       String
+  fileName    String
+  fileUrl     String
+  fileSize    Int?
+  mimeType    String?
+  status      String   @default("PENDING")
+  reviewNote  String?
+  uploadedAt  DateTime @default(now())
+  reviewedAt  DateTime?
+}
+
+model Job {
+  id           String   @id @default(cuid())
+  jobNumber    String   @unique
+  createdById  String
+  createdBy    User     @relation("CreatedBy", fields: [createdById], references: [id])
+  assignedToId String?
+  assignedTo   User?    @relation("AssignedDriver", fields: [assignedToId], references: [id])
+
+  status       String   @default("PENDING")
+  serviceType  String
+  priority     String   @default("NORMAL")
+
+  customerName  String
+  customerPhone String
+  customerEmail String?
+
+  pickupAddress String
+  pickupCity    String
+  pickupState   String
+  pickupZip     String?
+
+  dropoffAddress String?
+  dropoffCity    String?
+  dropoffState   String?
+  dropoffZip     String?
+
+  vehicleMake   String?
+  vehicleModel  String?
+  vehicleYear   String?
+  vehicleColor  String?
+  vehiclePlate  String?
+
+  notes       String?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  assignedAt  DateTime?
+  startedAt   DateTime?
+  completedAt DateTime?
+
+  updates JobUpdate[]
+}
+
+model JobUpdate {
+  id        String   @id @default(cuid())
+  jobId     String
+  job       Job      @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  message   String
+  status    String?
+  createdAt DateTime @default(now())
+}
