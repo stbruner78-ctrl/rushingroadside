@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getUser } from '@/lib/auth'
 import { prisma } from '@/lib/db'
+import { notifyDriverApproved, notifyBackgroundCheckUpdate } from '@/lib/notifications'
+import { createCheckrCandidate, sendCheckrInvitation } from '@/lib/checkr'
 
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   const session = await getUser()
@@ -38,7 +40,14 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
   }
 
   const body = await request.json()
-  const { status, backgroundCheckStatus, driverProfile } = body
+  const { status, backgroundCheckStatus, initiateBackgroundCheck, driverProfile } = body
+
+  // Fetch driver for notification context
+  const driverRecord = await prisma.user.findUnique({
+    where: { id: params.id },
+    include: { driverProfile: true },
+  })
+  if (!driverRecord) return NextResponse.json({ error: 'Driver not found' }, { status: 404 })
 
   const updateData: Record<string, unknown> = {}
   if (status) updateData.status = status
@@ -48,21 +57,60 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     data: updateData,
   })
 
-  if (backgroundCheckStatus || driverProfile) {
+  if (backgroundCheckStatus || driverProfile || initiateBackgroundCheck) {
     const profileData: Record<string, unknown> = {}
+
     if (backgroundCheckStatus) {
       profileData.backgroundCheckStatus = backgroundCheckStatus
       if (backgroundCheckStatus === 'PASSED' || backgroundCheckStatus === 'FAILED') {
         profileData.backgroundCheckDate = new Date()
       }
     }
+
     if (driverProfile) Object.assign(profileData, driverProfile)
+
+    // Initiate Checkr background check
+    if (initiateBackgroundCheck && process.env.CHECKR_API_KEY) {
+      try {
+        const nameParts = driverRecord.name.split(' ')
+        const candidate = await createCheckrCandidate({
+          firstName: nameParts[0],
+          lastName: nameParts.slice(1).join(' ') || nameParts[0],
+          email: driverRecord.email,
+          phone: driverRecord.phone,
+          zipcode: driverRecord.driverProfile?.zip,
+        })
+        await sendCheckrInvitation(candidate.id)
+        profileData.checkrCandidateId = candidate.id
+        profileData.backgroundCheckStatus = 'PENDING'
+      } catch (err) {
+        console.error('[checkr] initiation error:', err)
+        // Fall through — manual status management still works
+      }
+    }
 
     await prisma.driverProfile.upsert({
       where: { userId: params.id },
       update: profileData,
       create: { userId: params.id, ...profileData },
     })
+  }
+
+  // Send notifications
+  if (status === 'APPROVED') {
+    notifyDriverApproved({
+      name: driverRecord.name,
+      email: driverRecord.email,
+      phone: driverRecord.phone,
+    })
+  }
+
+  if (backgroundCheckStatus && backgroundCheckStatus !== 'NOT_STARTED') {
+    notifyBackgroundCheckUpdate({
+      name: driverRecord.name,
+      email: driverRecord.email,
+      phone: driverRecord.phone,
+    }, backgroundCheckStatus)
   }
 
   return NextResponse.json(driver)

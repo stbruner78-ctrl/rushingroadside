@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import bcrypt from 'bcryptjs'
 import { prisma } from '@/lib/db'
 import { signToken } from '@/lib/auth'
+import { notifyDriverWelcome, notifyNewDriverApplication } from '@/lib/notifications'
 
 export async function POST(request: NextRequest) {
   try {
@@ -35,6 +36,10 @@ export async function POST(request: NextRequest) {
       name: user.name,
       status: user.status,
     })
+
+    // Fire-and-forget notifications
+    notifyDriverWelcome({ name: user.name, email: user.email })
+    notifyNewDriverApplication({ name: user.name, email: user.email })
 
     const response = NextResponse.json({ role: user.role, name: user.name })
     response.cookies.set('token', token, {

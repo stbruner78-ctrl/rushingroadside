@@ -42,6 +42,8 @@ model DriverProfile {
   zip                   String?
   backgroundCheckStatus String    @default("NOT_STARTED")
   backgroundCheckDate   DateTime?
+  checkrCandidateId     String?
+  checkrReportId        String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
 }
@@ -94,6 +96,7 @@ model Job {
   vehicleColor  String?
   vehiclePlate  String?
 
+  source      String    @default("DISPATCHER")
   notes       String?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt

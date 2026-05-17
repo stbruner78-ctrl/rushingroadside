@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { getUser } from '@/lib/auth'
 import { prisma } from '@/lib/db'
+import { notifyJobAssigned, notifyDispatcherJobStatusUpdate } from '@/lib/notifications'
 
 export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
   const session = await getUser()
@@ -49,6 +50,8 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     if (status === 'COMPLETED') updateData.completedAt = new Date()
   }
 
+  const previousAssigneeId = job.assignedToId
+
   if (assignedToId !== undefined && (session.role === 'DISPATCHER' || session.role === 'ADMIN')) {
     updateData.assignedToId = assignedToId || null
     updateData.status = assignedToId ? 'ASSIGNED' : 'PENDING'
@@ -61,7 +64,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     where: { id: params.id },
     data: updateData,
     include: {
-      assignedTo: { select: { id: true, name: true, phone: true } },
+      assignedTo: { select: { id: true, name: true, phone: true, email: true } },
       createdBy: { select: { id: true, name: true } },
     },
   })
@@ -75,6 +78,25 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
         message: message || `Status updated to ${status}`,
       },
     })
+  }
+
+  // Notify driver when newly assigned
+  if (assignedToId && assignedToId !== previousAssigneeId && updated.assignedTo) {
+    const driver = updated.assignedTo as { name: string; email: string; phone: string | null }
+    notifyJobAssigned(driver, {
+      jobNumber: updated.jobNumber,
+      serviceType: updated.serviceType,
+      customerName: updated.customerName,
+      customerPhone: updated.customerPhone,
+      pickupAddress: updated.pickupAddress,
+      pickupCity: updated.pickupCity,
+      pickupState: updated.pickupState,
+    })
+  }
+
+  // Notify dispatcher when driver updates status
+  if (status && session.role === 'DRIVER') {
+    notifyDispatcherJobStatusUpdate({ jobNumber: updated.jobNumber, status }, session.name)
   }
 
   return NextResponse.json(updated)
